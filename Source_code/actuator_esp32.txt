@@ -1,0 +1,252 @@
+
+#include <WiFi.h>
+#include <PubSubClient.h>
+
+// WiFi Configuration
+const char* WIFI_SSID = "Wokwi-GUEST";
+const char* WIFI_PASSWORD = "";
+
+// MQTT Configuration
+const char* MQTT_SERVER = "broker.emqx.io";
+const int MQTT_PORT = 1883;
+const char* CLIENT_ID = "ESP32-ACTUATORS-01";
+
+// Command Topics
+const char* LIGHT_COMMAND_TOPIC =
+    "university/iot-team-07/esp32-room-1/light/command";
+
+const char* HUMIDITY_COMMAND_TOPIC =
+    "university/iot-team-07/esp32-room-1/humidity/command";
+
+const char* MOTION_COMMAND_TOPIC =
+    "university/iot-team-07/esp32-room-1/motion/command";
+
+const char* TEMPERATURE_COMMAND_TOPIC =
+    "university/iot-team-07/esp32-room-1/temperature/command";
+
+const char* GAS_COMMAND_TOPIC =
+    "university/iot-team-07/esp32-room-1/gas/command";
+
+// State Topics
+const char* LIGHT_STATE_TOPIC =
+    "university/iot-team-07/esp32-room-1/light/state";
+
+const char* HUMIDITY_STATE_TOPIC =
+    "university/iot-team-07/esp32-room-1/humidity/state";
+
+const char* MOTION_STATE_TOPIC =
+    "university/iot-team-07/esp32-room-1/motion/state";
+
+const char* TEMPERATURE_STATE_TOPIC =
+    "university/iot-team-07/esp32-room-1/temperature/state";
+
+const char* GAS_STATE_TOPIC =
+    "university/iot-team-07/esp32-room-1/gas/state";
+
+// LED GPIO Pins
+const int lightPin = 25;
+const int humidityPin = 26;
+const int motionPin = 27;
+const int temperaturePin = 32;
+const int gasPin = 33;
+
+// MQTT Objects
+WiFiClient espClient;
+PubSubClient mqttClient(espClient);
+
+
+// Connect to WiFi
+void connectWiFi() {
+
+    Serial.print("Connecting to WiFi");
+
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println();
+    Serial.println("WiFi Connected!");
+}
+
+
+// Publish actual LED states
+void publishAllStates() {
+
+    if (!mqttClient.connected()) {
+        return;
+    }
+
+    mqttClient.publish(
+        LIGHT_STATE_TOPIC,
+        digitalRead(lightPin) == HIGH ? "ON" : "OFF",
+        true
+    );
+
+    mqttClient.publish(
+        HUMIDITY_STATE_TOPIC,
+        digitalRead(humidityPin) == HIGH ? "ON" : "OFF",
+        true
+    );
+
+    mqttClient.publish(
+        MOTION_STATE_TOPIC,
+        digitalRead(motionPin) == HIGH ? "ON" : "OFF",
+        true
+    );
+
+    mqttClient.publish(
+        TEMPERATURE_STATE_TOPIC,
+        digitalRead(temperaturePin) == HIGH ? "ON" : "OFF",
+        true
+    );
+
+    mqttClient.publish(
+        GAS_STATE_TOPIC,
+        digitalRead(gasPin) == HIGH ? "ON" : "OFF",
+        true
+    );
+
+    Serial.println("All actuator states published.");
+}
+
+
+// MQTT Callback
+void callback(char* topic, byte* payload, unsigned int length) {
+
+    String message = "";
+
+    for (unsigned int i = 0; i < length; i++) {
+        message += (char)payload[i];
+    }
+
+    message.trim();
+
+    Serial.print("Topic: ");
+    Serial.println(topic);
+
+    Serial.print("Command: ");
+    Serial.println(message);
+
+    int targetPin = -1;
+
+    // Identify the target LED
+    if (strcmp(topic, LIGHT_COMMAND_TOPIC) == 0) {
+        targetPin = lightPin;
+    }
+
+    else if (strcmp(topic, HUMIDITY_COMMAND_TOPIC) == 0) {
+        targetPin = humidityPin;
+    }
+
+    else if (strcmp(topic, MOTION_COMMAND_TOPIC) == 0) {
+        targetPin = motionPin;
+    }
+
+    else if (strcmp(topic, TEMPERATURE_COMMAND_TOPIC) == 0) {
+        targetPin = temperaturePin;
+    }
+
+    else if (strcmp(topic, GAS_COMMAND_TOPIC) == 0) {
+        targetPin = gasPin;
+    }
+
+    // Execute command
+    if (targetPin != -1) {
+
+        if (message == "ON") {
+            digitalWrite(targetPin, HIGH);
+        }
+
+        else if (message == "OFF") {
+            digitalWrite(targetPin, LOW);
+        }
+
+        else {
+            Serial.println("Invalid command!");
+            return;
+        }
+
+    }
+}
+
+
+// Connect to MQTT
+void connectMQTT() {
+
+    while (!mqttClient.connected()) {
+
+        Serial.print("Connecting to MQTT...");
+
+        if (mqttClient.connect(CLIENT_ID)) {
+
+            Serial.println("Connected!");
+
+            // Subscribe to all command topics
+            mqttClient.subscribe(LIGHT_COMMAND_TOPIC);
+            mqttClient.subscribe(HUMIDITY_COMMAND_TOPIC);
+            mqttClient.subscribe(MOTION_COMMAND_TOPIC);
+            mqttClient.subscribe(TEMPERATURE_COMMAND_TOPIC);
+            mqttClient.subscribe(GAS_COMMAND_TOPIC);
+
+            Serial.println("Subscribed to command topics.");
+
+            // Synchronize Dashboard with current LED states
+            publishAllStates();
+        }
+
+        else {
+
+            Serial.print("Failed, state: ");
+            Serial.println(mqttClient.state());
+
+            delay(2000);
+        }
+    }
+}
+
+
+void setup() {
+
+    Serial.begin(115200);
+
+    // Configure LED pins
+    pinMode(lightPin, OUTPUT);
+    pinMode(humidityPin, OUTPUT);
+    pinMode(motionPin, OUTPUT);
+    pinMode(temperaturePin, OUTPUT);
+    pinMode(gasPin, OUTPUT);
+
+    // Initial LED states
+    digitalWrite(lightPin, LOW);
+    digitalWrite(humidityPin, LOW);
+    digitalWrite(motionPin, LOW);
+    digitalWrite(temperaturePin, LOW);
+    digitalWrite(gasPin, LOW);
+
+    // Connect WiFi
+    connectWiFi();
+
+    // Configure MQTT
+    mqttClient.setServer(MQTT_SERVER, MQTT_PORT);
+    mqttClient.setCallback(callback);
+
+    // Connect MQTT
+    connectMQTT();
+}
+
+
+void loop() {
+
+    if (WiFi.status() != WL_CONNECTED) {
+        connectWiFi();
+    }
+
+    if (!mqttClient.connected()) {
+        connectMQTT();
+    }
+
+    mqttClient.loop();
+}

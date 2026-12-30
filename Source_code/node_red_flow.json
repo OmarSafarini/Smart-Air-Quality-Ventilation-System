@@ -1,0 +1,1702 @@
+[
+    {
+        "id": "046623fe0689b0b5",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "c258df6287c3c30e",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature MQTT",
+        "topic": "university/iot-team-07/esp32-room-1/temperature",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1330,
+        "y": 2280,
+        "wires": [
+            [
+                "aff26b70f1ffd917",
+                "905081ef26af2ec7"
+            ]
+        ]
+    },
+    {
+        "id": "edccd67f8edd4055",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity MQTT",
+        "topic": "university/iot-team-07/esp32-room-1/humidity",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1360,
+        "y": 1320,
+        "wires": [
+            [
+                "acf02601a9f9f288",
+                "e8f8256e0fcb5320"
+            ]
+        ]
+    },
+    {
+        "id": "fa1556a80640cd4e",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Motion MQTT",
+        "topic": "university/iot-team-07/esp32-room-1/motion",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1350,
+        "y": 1800,
+        "wires": [
+            [
+                "fe04bb3bdcc9e4ce",
+                "3d82b0131c36ac5c"
+            ]
+        ]
+    },
+    {
+        "id": "ceb2ebbc2ba2498d",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Gas_level MQTT",
+        "topic": "university/iot-team-07/esp32-room-1/gas_level",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1340,
+        "y": 2760,
+        "wires": [
+            [
+                "b11f92b61db824cd",
+                "b8d2e06d77caec54"
+            ]
+        ]
+    },
+    {
+        "id": "79aa3ebc60b1e492",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Light_level MQTT",
+        "topic": "university/iot-team-07/esp32-room-1/light_level",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1360,
+        "y": 800,
+        "wires": [
+            [
+                "6d692eee3fc15376",
+                "f6b9cd4e07f8be17"
+            ]
+        ]
+    },
+    {
+        "id": "8316661dbb018cf8",
+        "type": "debug",
+        "z": "046623fe0689b0b5",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2440,
+        "y": 2280,
+        "wires": []
+    },
+    {
+        "id": "1a721c84784fb979",
+        "type": "debug",
+        "z": "046623fe0689b0b5",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2480,
+        "y": 1320,
+        "wires": []
+    },
+    {
+        "id": "3c8650b9b99191b9",
+        "type": "debug",
+        "z": "046623fe0689b0b5",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2480,
+        "y": 1800,
+        "wires": []
+    },
+    {
+        "id": "9bcb63029e5c4ea9",
+        "type": "debug",
+        "z": "046623fe0689b0b5",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2420,
+        "y": 2760,
+        "wires": []
+    },
+    {
+        "id": "2930abd928561faa",
+        "type": "debug",
+        "z": "046623fe0689b0b5",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2460,
+        "y": 740,
+        "wires": []
+    },
+    {
+        "id": "1015eb08b578afbe",
+        "type": "mysql",
+        "z": "046623fe0689b0b5",
+        "mydb": "5f13e8d5e1277baa",
+        "name": "Light_level_db",
+        "x": 2220,
+        "y": 740,
+        "wires": [
+            [
+                "2930abd928561faa"
+            ]
+        ]
+    },
+    {
+        "id": "3362c79b21300f8a",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Light_Function",
+        "func": "msg.topic = `\n    INSERT INTO light_readings\n    (device_id, light_level)\n    VALUES (?, ?)\n`;\n\nmsg.payload = [\n    \"esp32-room-1\",\n    Number(msg.payload)\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1960,
+        "y": 740,
+        "wires": [
+            [
+                "1015eb08b578afbe"
+            ]
+        ]
+    },
+    {
+        "id": "2085c02c3c6010cc",
+        "type": "mysql",
+        "z": "046623fe0689b0b5",
+        "mydb": "53986931a38f965b",
+        "name": "Gas_level_db",
+        "x": 2180,
+        "y": 2760,
+        "wires": [
+            [
+                "9bcb63029e5c4ea9"
+            ]
+        ]
+    },
+    {
+        "id": "9ca24b7c7d3fe569",
+        "type": "mysql",
+        "z": "046623fe0689b0b5",
+        "mydb": "10f5ca187f606462",
+        "name": "Montion_level_db",
+        "x": 2250,
+        "y": 1800,
+        "wires": [
+            [
+                "3c8650b9b99191b9"
+            ]
+        ]
+    },
+    {
+        "id": "3e2f021252c8ea56",
+        "type": "mysql",
+        "z": "046623fe0689b0b5",
+        "mydb": "d0199259e90daa4f",
+        "name": "Humidity_level_db",
+        "x": 2250,
+        "y": 1320,
+        "wires": [
+            [
+                "1a721c84784fb979"
+            ]
+        ]
+    },
+    {
+        "id": "ec68b5dbd44706ea",
+        "type": "mysql",
+        "z": "046623fe0689b0b5",
+        "mydb": "99fc5c489acc259c",
+        "name": "Temperature_level_db",
+        "x": 2220,
+        "y": 2280,
+        "wires": [
+            [
+                "8316661dbb018cf8"
+            ]
+        ]
+    },
+    {
+        "id": "58d07e1964f46f51",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature_Storing_Function",
+        "func": "msg.topic = `\n    INSERT INTO temperature_readings\n    (device_id, temperature)\n    VALUES (?, ?)\n`;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1910,
+        "y": 2280,
+        "wires": [
+            [
+                "ec68b5dbd44706ea"
+            ]
+        ]
+    },
+    {
+        "id": "2ad0840490345f38",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity_Storing_Function",
+        "func": "msg.topic = `\n    INSERT INTO humidity_readings\n    (device_id, humidity)\n    VALUES (?, ?)\n`;\n\nmsg.payload = [\n    \"esp32-room-1\",\n    Number(msg.payload)\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1960,
+        "y": 1320,
+        "wires": [
+            [
+                "3e2f021252c8ea56"
+            ]
+        ]
+    },
+    {
+        "id": "8a88afc2a33e8cf0",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Montion_Storing_Function",
+        "func": "msg.topic = `\n    INSERT INTO motion_readings\n    (device_id, motion)\n    VALUES (?, ?)\n`;\n\nmsg.payload = [\n    \"esp32-room-1\",\n    Number(msg.payload)\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1990,
+        "y": 1800,
+        "wires": [
+            [
+                "9ca24b7c7d3fe569"
+            ]
+        ]
+    },
+    {
+        "id": "8c7ca854be1606f8",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Gas_Storing_Function",
+        "func": "msg.topic = `\n    INSERT INTO gas_readings\n    (device_id, gas_level)\n    VALUES (?, ?)\n`;\n\nmsg.payload = [\n    \"esp32-room-1\",\n    Number(msg.payload)\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1940,
+        "y": 2760,
+        "wires": [
+            [
+                "2085c02c3c6010cc"
+            ]
+        ]
+    },
+    {
+        "id": "aff26b70f1ffd917",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Validate Temperature",
+        "func": "\nconst value = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\" ||\n    !Number.isFinite(value) ||\n    value < -40 ||\n    value > 80\n) {\n    msg.sensor = \"Temperature\";\n    msg.status = \"INVALID_READING\";\n    msg.received_value = msg.payload;\n\n    return [null, msg];\n}\n\nmsg.device_id = \"esp32-room-1\";\nmsg.sensor = \"Temperature\";\nmsg.reading_value = value;\nmsg.payload = [\n    msg.device_id,\n    value\n];\n\nreturn [msg, null];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1640,
+        "y": 2420,
+        "wires": [
+            [
+                "18a339a8ef350b54",
+                "58d07e1964f46f51"
+            ]
+        ]
+    },
+    {
+        "id": "905081ef26af2ec7",
+        "type": "trigger",
+        "z": "046623fe0689b0b5",
+        "name": "",
+        "op1": "Nothing",
+        "op2": "NO_DATA",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1650,
+        "y": 2100,
+        "wires": [
+            [
+                "0d700dd1d75adec6"
+            ]
+        ]
+    },
+    {
+        "id": "0d700dd1d75adec6",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature_Status_Function",
+        "func": "if (msg.payload === \"NO_DATA\") {\n    msg.payload = \"OFFLINE\";\n} else {\n    msg.payload = \"ONLINE\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1930,
+        "y": 2100,
+        "wires": [
+            [
+                "60442da86fe3304a"
+            ]
+        ]
+    },
+    {
+        "id": "60442da86fe3304a",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Temperature Status",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display:flex; align-items:center; gap:12px; padding:10px;\">\n        <div\n            :style=\"{\n                width:'16px',\n                height:'16px',\n                borderRadius:'50%',\n                backgroundColor: msg?.payload === 'ONLINE'\n                    ? '#16a34a'\n                    : '#dc2626'\n            }\">\n        </div>\n\n        <span style=\"font-weight:bold;\">\n            Temperature: {{ msg?.payload || 'WAITING' }}\n        </span>\n    </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 2230,
+        "y": 2100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e3bd4017d34105ab",
+        "type": "ui-gauge",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature Gauge",
+        "group": "d1ef714d847d255b",
+        "order": 11,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Temperature",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "C°",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "-40",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "25",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "45",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "-40",
+        "max": "80",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 2400,
+        "y": 2420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18a339a8ef350b54",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature_Gauge_Function",
+        "func": "msg.payload = msg.reading_value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2090,
+        "y": 2420,
+        "wires": [
+            [
+                "e3bd4017d34105ab"
+            ]
+        ]
+    },
+    {
+        "id": "acf02601a9f9f288",
+        "type": "trigger",
+        "z": "046623fe0689b0b5",
+        "name": "",
+        "op1": "Nothing",
+        "op2": "NO_DATA",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1590,
+        "y": 1180,
+        "wires": [
+            [
+                "afa0e713d145c4ab"
+            ]
+        ]
+    },
+    {
+        "id": "afa0e713d145c4ab",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity_Status_Function",
+        "func": "if (msg.payload === \"NO_DATA\") {\n    msg.payload = \"OFFLINE\";\n} else {\n    msg.payload = \"ONLINE\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1890,
+        "y": 1180,
+        "wires": [
+            [
+                "20703d939df95ddc"
+            ]
+        ]
+    },
+    {
+        "id": "20703d939df95ddc",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Humidity Status",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display:flex; align-items:center; gap:12px; padding:10px;\">\n        <div\n            :style=\"{\n                width:'16px',\n                height:'16px',\n                borderRadius:'50%',\n                backgroundColor: msg?.payload === 'ONLINE'\n                    ? '#16a34a'\n                    : '#dc2626'\n            }\">\n        </div>\n\n        <span style=\"font-weight:bold;\">\n            Humidity: {{ msg?.payload || 'WAITING' }}\n        </span>\n    </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 2200,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "58eeb49bdb18931d",
+        "type": "ui-gauge",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity Gauge",
+        "group": "d1ef714d847d255b",
+        "order": 5,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Humidity",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "40",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "80",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "100",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 2280,
+        "y": 1460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1564a64015f49073",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity_Gauge_Function",
+        "func": "msg.payload = msg.reading_value;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1980,
+        "y": 1460,
+        "wires": [
+            [
+                "58eeb49bdb18931d"
+            ]
+        ]
+    },
+    {
+        "id": "e8f8256e0fcb5320",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Validate Humidity",
+        "func": "\nconst value = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\" ||\n    !Number.isFinite(value) ||\n    value < 0 ||\n    value > 100\n) {\n    msg.sensor = \"Humidity\";\n    msg.status = \"INVALID_READING\";\n    msg.received_value = msg.payload;\n\n    return [null, msg];\n}\n\nmsg.device_id = \"esp32-room-1\";\nmsg.sensor = \"Humidity\";\nmsg.reading_value = value;\nmsg.payload = value;\n\nreturn [msg, null];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1590,
+        "y": 1440,
+        "wires": [
+            [
+                "2ad0840490345f38",
+                "1564a64015f49073"
+            ]
+        ]
+    },
+    {
+        "id": "fe04bb3bdcc9e4ce",
+        "type": "trigger",
+        "z": "046623fe0689b0b5",
+        "name": "",
+        "op1": "Nothing",
+        "op2": "NO_DATA",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1610,
+        "y": 1640,
+        "wires": [
+            [
+                "dd7cf2b4f93db6cd"
+            ]
+        ]
+    },
+    {
+        "id": "dd7cf2b4f93db6cd",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Motion_Status_Function",
+        "func": "if (msg.payload === \"NO_DATA\") {\n    msg.payload = \"OFFLINE\";\n} else {\n    msg.payload = \"ONLINE\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1890,
+        "y": 1640,
+        "wires": [
+            [
+                "0be9862520d9fa45"
+            ]
+        ]
+    },
+    {
+        "id": "0be9862520d9fa45",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Motion Status",
+        "order": 7,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display:flex; align-items:center; gap:12px; padding:10px;\">\n        <div\n            :style=\"{\n                width:'16px',\n                height:'16px',\n                borderRadius:'50%',\n                backgroundColor: msg?.payload === 'ONLINE'\n                    ? '#16a34a'\n                    : '#dc2626'\n            }\">\n        </div>\n\n        <span style=\"font-weight:bold;\">\n            Motion: {{ msg?.payload || 'WAITING' }}\n        </span>\n    </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 2180,
+        "y": 1640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3d82b0131c36ac5c",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Validate Motion",
+        "func": "\nconst value = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\" ||\n    !Number.isFinite(value) ||\n    (value !== 0 && value !== 1)\n) {\n    msg.sensor = \"Motion\";\n    msg.status = \"INVALID_READING\";\n    msg.received_value = msg.payload;\n\n    return [null, msg];\n}\n\nmsg.device_id = \"esp32-room-1\";\nmsg.sensor = \"Motion\";\nmsg.reading_value = value;\nmsg.payload = value;\n\nreturn [msg, null];\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1620,
+        "y": 1920,
+        "wires": [
+            [
+                "8a88afc2a33e8cf0",
+                "d485b2cf9ddbfb75"
+            ]
+        ]
+    },
+    {
+        "id": "d485b2cf9ddbfb75",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Motion_Gauge_Function",
+        "func": "const motion = Number(msg.reading_value);\n\nif (motion === 1) {\n    msg.payload = \"MOTION DETECTED\";\n    msg.color = \"#dc2626\";\n    msg.icon = \"Alert\";\n} else {\n    msg.payload = \"NO MOTION DETECTED\";\n    msg.color = \"#16a34a\";\n    msg.icon = \"Check\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1990,
+        "y": 1940,
+        "wires": [
+            [
+                "53a19025e13ea63e"
+            ]
+        ]
+    },
+    {
+        "id": "53a19025e13ea63e",
+        "type": "ui-text",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "order": 8,
+        "width": "4",
+        "height": "4",
+        "name": "Motion Gauge",
+        "label": "Motion",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 2260,
+        "y": 1940,
+        "wires": []
+    },
+    {
+        "id": "b11f92b61db824cd",
+        "type": "trigger",
+        "z": "046623fe0689b0b5",
+        "name": "",
+        "op1": "Nothing",
+        "op2": "NO_DATA",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1650,
+        "y": 2640,
+        "wires": [
+            [
+                "f231a962b34a257b"
+            ]
+        ]
+    },
+    {
+        "id": "f231a962b34a257b",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Gas_Status_Function",
+        "func": "if (msg.payload === \"NO_DATA\") {\n    msg.payload = \"OFFLINE\";\n} else {\n    msg.payload = \"ONLINE\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1920,
+        "y": 2640,
+        "wires": [
+            [
+                "53ab1118461fb408"
+            ]
+        ]
+    },
+    {
+        "id": "53ab1118461fb408",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Gas Status",
+        "order": 13,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display:flex; align-items:center; gap:12px; padding:10px;\">\n        <div\n            :style=\"{\n                width:'16px',\n                height:'16px',\n                borderRadius:'50%',\n                backgroundColor: msg?.payload === 'ONLINE'\n                    ? '#16a34a'\n                    : '#dc2626'\n            }\">\n        </div>\n\n        <span style=\"font-weight:bold;\">\n            Gas: {{ msg?.payload || 'WAITING' }}\n        </span>\n    </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 2190,
+        "y": 2640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b8d2e06d77caec54",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Validate Gas",
+        "func": "\nconst value = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\" ||\n    !Number.isFinite(value) ||\n    !Number.isInteger(value) ||\n    value < 0 ||\n    value > 4095\n) {\n    msg.sensor = \"Gas\";\n    msg.status = \"INVALID_READING\";\n    msg.received_value = msg.payload;\n\n    return null;\n}\n\nmsg.device_id = \"esp32-room-1\";\nmsg.sensor = \"Gas\";\nmsg.reading_value = value;\n\nif (value >= 3300) {\n    msg.gas_status = \"DANGER\";\n}\nelse if (value >= 2500) {\n    msg.gas_status = \"WARNING\";\n}\nelse {\n    msg.gas_status = \"NORMAL\";\n}\n\nmsg.payload = value;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1630,
+        "y": 2880,
+        "wires": [
+            [
+                "8c7ca854be1606f8",
+                "4a5890d391cb4f93"
+            ]
+        ]
+    },
+    {
+        "id": "4a5890d391cb4f93",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Gas_Gauge_Function",
+        "func": "if (\n    msg.reading_value === undefined ||\n    !Number.isFinite(msg.reading_value)\n) {\n    return null;\n}\n\nmsg.payload = msg.reading_value;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1940,
+        "y": 2880,
+        "wires": [
+            [
+                "e6cabb0f5f87040f"
+            ]
+        ]
+    },
+    {
+        "id": "e6cabb0f5f87040f",
+        "type": "ui-gauge",
+        "z": "046623fe0689b0b5",
+        "name": "Gas Gauge",
+        "group": "d1ef714d847d255b",
+        "order": 14,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Gas Level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ADC",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2500",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "3300",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 2190,
+        "y": 2880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6d692eee3fc15376",
+        "type": "trigger",
+        "z": "046623fe0689b0b5",
+        "name": "",
+        "op1": "Nothing",
+        "op2": "NO_DATA",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "10",
+        "extend": true,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 1750,
+        "y": 580,
+        "wires": [
+            [
+                "9d8d1b28ee73688b"
+            ]
+        ]
+    },
+    {
+        "id": "9d8d1b28ee73688b",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Light_Status_Function",
+        "func": "if (msg.payload === \"NO_DATA\") {\n    msg.payload = \"OFFLINE\";\n} else {\n    msg.payload = \"ONLINE\";\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2060,
+        "y": 580,
+        "wires": [
+            [
+                "d12d5ed1ead33073"
+            ]
+        ]
+    },
+    {
+        "id": "d12d5ed1ead33073",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Light Status",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div style=\"display:flex; align-items:center; gap:12px; padding:10px;\">\n        <div\n            :style=\"{\n                width:'16px',\n                height:'16px',\n                borderRadius:'50%',\n                backgroundColor: msg?.payload === 'ONLINE'\n                    ? '#16a34a'\n                    : '#dc2626'\n            }\">\n        </div>\n\n        <span style=\"font-weight:bold;\">\n            Light: {{ msg?.payload || 'WAITING' }}\n        </span>\n    </div>\n</template>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 2370,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f6b9cd4e07f8be17",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Validate Light",
+        "func": "\nconst value = Number(msg.payload);\n\nif (\n    msg.payload === null ||\n    msg.payload === undefined ||\n    String(msg.payload).trim() === \"\" ||\n    !Number.isFinite(value) ||\n    !Number.isInteger(value) ||\n    value < 0 ||\n    value > 4095\n) {\n    msg.sensor = \"Light\";\n    msg.status = \"INVALID_READING\";\n    msg.received_value = msg.payload;\n\n    return null;\n}\n\nmsg.device_id = \"esp32-room-1\";\nmsg.sensor = \"Light\";\nmsg.reading_value = value;\n\nif (value < 1200) {\n    msg.light_status = \"BRIGHT\";\n}\nelse if (value < 2600) {\n    msg.light_status = \"NORMAL\";\n}\nelse {\n    msg.light_status = \"DIM\";\n}\n\nmsg.payload = value;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1640,
+        "y": 880,
+        "wires": [
+            [
+                "3362c79b21300f8a",
+                "8fa6405312976d5d"
+            ]
+        ]
+    },
+    {
+        "id": "8fa6405312976d5d",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Light_Gauge_Function",
+        "func": "if (\n    msg.reading_value === undefined ||\n    !Number.isFinite(msg.reading_value)\n) {\n    return null;\n}\n\nmsg.payload = msg.reading_value;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1980,
+        "y": 880,
+        "wires": [
+            [
+                "8018f799726128d2"
+            ]
+        ]
+    },
+    {
+        "id": "8018f799726128d2",
+        "type": "ui-gauge",
+        "z": "046623fe0689b0b5",
+        "name": "Light Gauge",
+        "group": "d1ef714d847d255b",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": "4",
+        "height": "3",
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Light Level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "1200",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "2600",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": "0",
+        "max": "4095",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 2250,
+        "y": 880,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a4427d675dbda26c",
+        "type": "mqtt out",
+        "z": "046623fe0689b0b5",
+        "name": "Light MQTT Producer",
+        "topic": "university/iot-team-07/esp32-room-1/light/command",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6e658cd18da16898",
+        "x": 3840,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "6bf8c76f081ebc0a",
+        "type": "mqtt out",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity MQTT Producer",
+        "topic": "university/iot-team-07/esp32-room-1/humidity/command",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6e658cd18da16898",
+        "x": 4090,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "b09b2e5fce0548d7",
+        "type": "mqtt out",
+        "z": "046623fe0689b0b5",
+        "name": "Motion MQTT Producer",
+        "topic": "university/iot-team-07/esp32-room-1/motion/command",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6e658cd18da16898",
+        "x": 3910,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "91d91a177e1a199e",
+        "type": "mqtt out",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature MQTT Producer",
+        "topic": "university/iot-team-07/esp32-room-1/temperature/command",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6e658cd18da16898",
+        "x": 4140,
+        "y": 1520,
+        "wires": []
+    },
+    {
+        "id": "4e10095d52f71e99",
+        "type": "mqtt out",
+        "z": "046623fe0689b0b5",
+        "name": "Gas MQTT Producer",
+        "topic": "university/iot-team-07/esp32-room-1/gas/command",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "6e658cd18da16898",
+        "x": 3980,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "229978682619a8c1",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Light button",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n    <div class=\"light-controls\">\n\n        <button\n            class=\"light-btn on-btn\"\n            :class=\"{ active: selected === 'ON' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('ON')\">\n\n            Light ON\n        </button>\n\n        <button\n            class=\"light-btn off-btn\"\n            :class=\"{ active: selected === 'OFF' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('OFF')\">\n\n            Light OFF\n        </button>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            selected: 'OFF',\n            manualAllowed: true\n        }\n    },\n\n    watch: {\n        msg(newMsg) {\n\n            if (!newMsg) return;\n\n            // Receive Manual Mode permission\n            if (typeof newMsg.payload === 'boolean') {\n                this.manualAllowed = newMsg.payload;\n            }\n\n            // Receive actual LED state from ESP32\n            else if (\n                newMsg.payload === 'ON' ||\n                newMsg.payload === 'OFF'\n            ) {\n                this.selected = newMsg.payload;\n            }\n        }\n    },\n\n    methods: {\n        selectLight(value) {\n\n            if (!this.manualAllowed) return;\n\n            this.selected = value;\n\n            this.send({\n                payload: value\n            });\n        }\n    }\n}\n</script>\n\n<style>\n.light-controls {\n    display: flex;\n    justify-content: center;\n    gap: 15px;\n    width: 100%;\n    margin-top: 25px;\n}\n\n.light-btn {\n    flex: 1;\n    padding: 15px;\n    margin: 5px;\n    border-radius: 8px;\n    border: 1px solid #888;\n    background: transparent;\n    color: inherit;\n    font-size: 15px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: 0.2s;\n}\n\n.on-btn.active {\n    background: #16a34a;\n    color: white;\n    border-color: #16a34a;\n}\n\n.off-btn.active {\n    background: #dc2626;\n    color: white;\n    border-color: #dc2626;\n}\n\n.light-btn:disabled {\n    opacity: 0.35;\n    cursor: not-allowed;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3550,
+        "y": 880,
+        "wires": [
+            [
+                "a4427d675dbda26c"
+            ]
+        ]
+    },
+    {
+        "id": "78d37f7281481275",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Humidity button",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n    <div class=\"light-controls\">\n\n        <button\n            class=\"light-btn on-btn\"\n            :class=\"{ active: selected === 'ON' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('ON')\">\n\n            Humidity ON\n        </button>\n\n        <button\n            class=\"light-btn off-btn\"\n            :class=\"{ active: selected === 'OFF' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('OFF')\">\n\n            Humidity OFF\n        </button>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            selected: 'OFF',\n            manualAllowed: true\n        }\n    },\n\n    watch: {\n    msg(newMsg) {\n        if (!newMsg) return;\n\n        // Receive Manual Mode permission\n        if (typeof newMsg.payload === 'boolean') {\n            this.manualAllowed = newMsg.payload;\n        }\n\n        // Receive actual LED state from ESP32\n        else if (\n            newMsg.payload === 'ON' ||\n            newMsg.payload === 'OFF'\n        ) {\n            this.selected = newMsg.payload;\n        }\n    }\n},\n\n    methods: {\n        selectLight(value) {\n\n            if (!this.manualAllowed) return;\n\n            this.selected = value;\n\n            this.send({\n                payload: value\n            });\n        }\n    }\n}\n</script>\n\n<style>\n.light-controls {\n    display: flex;\n    justify-content: center;\n    gap: 15px;\n    width: 100%;\n    margin-top: 25px;\n}\n\n.light-btn {\n    flex: 1;\n    padding: 15px;\n    margin: 5px;\n    border-radius: 8px;\n    border: 1px solid #888;\n    background: transparent;\n    color: inherit;\n    font-size: 15px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: 0.2s;\n}\n\n.on-btn.active {\n    background: #16a34a;\n    color: white;\n    border-color: #16a34a;\n}\n\n.off-btn.active {\n    background: #dc2626;\n    color: white;\n    border-color: #dc2626;\n}\n\n.light-btn:disabled {\n    opacity: 0.35;\n    cursor: not-allowed;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3800,
+        "y": 1060,
+        "wires": [
+            [
+                "6bf8c76f081ebc0a"
+            ]
+        ]
+    },
+    {
+        "id": "5d71fc4e5aed4ebf",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Motion button",
+        "order": 9,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n    <div class=\"light-controls\">\n\n        <button\n            class=\"light-btn on-btn\"\n            :class=\"{ active: selected === 'ON' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('ON')\">\n\n            Motion ON\n        </button>\n\n        <button\n            class=\"light-btn off-btn\"\n            :class=\"{ active: selected === 'OFF' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('OFF')\">\n\n            Motion OFF\n        </button>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            selected: 'OFF',\n            manualAllowed: true\n        }\n    },\n\n    watch: {\n    msg(newMsg) {\n        if (!newMsg) return;\n\n        // Receive Manual Mode permission\n        if (typeof newMsg.payload === 'boolean') {\n            this.manualAllowed = newMsg.payload;\n        }\n\n        // Receive actual LED state from ESP32\n        else if (\n            newMsg.payload === 'ON' ||\n            newMsg.payload === 'OFF'\n        ) {\n            this.selected = newMsg.payload;\n        }\n    }\n},\n\n    methods: {\n        selectLight(value) {\n\n            if (!this.manualAllowed) return;\n\n            this.selected = value;\n\n            this.send({\n                payload: value\n            });\n        }\n    }\n}\n</script>\n\n<style>\n.light-controls {\n    display: flex;\n    justify-content: center;\n    gap: 15px;\n    width: 100%;\n    margin-top: 25px;\n}\n\n.light-btn {\n    flex: 1;\n    padding: 15px;\n    margin: 5px;\n    border-radius: 8px;\n    border: 1px solid #888;\n    background: transparent;\n    color: inherit;\n    font-size: 15px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: 0.2s;\n}\n\n.on-btn.active {\n    background: #16a34a;\n    color: white;\n    border-color: #16a34a;\n}\n\n.off-btn.active {\n    background: #dc2626;\n    color: white;\n    border-color: #dc2626;\n}\n\n.light-btn:disabled {\n    opacity: 0.35;\n    cursor: not-allowed;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3620,
+        "y": 1300,
+        "wires": [
+            [
+                "b09b2e5fce0548d7"
+            ]
+        ]
+    },
+    {
+        "id": "3959d8978cd83328",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Temperature button",
+        "order": 12,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n    <div class=\"light-controls\">\n\n        <button\n            class=\"light-btn on-btn\"\n            :class=\"{ active: selected === 'ON' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('ON')\">\n\n            Temperature ON\n        </button>\n\n        <button\n            class=\"light-btn off-btn\"\n            :class=\"{ active: selected === 'OFF' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('OFF')\">\n\n            Temperature OFF\n        </button>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            selected: 'OFF',\n            manualAllowed: true\n        }\n    },\n\n    watch: {\n    msg(newMsg) {\n        if (!newMsg) return;\n\n        // Receive Manual Mode permission\n        if (typeof newMsg.payload === 'boolean') {\n            this.manualAllowed = newMsg.payload;\n        }\n\n        // Receive actual LED state from ESP32\n        else if (\n            newMsg.payload === 'ON' ||\n            newMsg.payload === 'OFF'\n        ) {\n            this.selected = newMsg.payload;\n        }\n    }\n},\n\n    methods: {\n        selectLight(value) {\n\n            if (!this.manualAllowed) return;\n\n            this.selected = value;\n\n            this.send({\n                payload: value\n            });\n        }\n    }\n}\n</script>\n\n<style>\n.light-controls {\n    display: flex;\n    justify-content: center;\n    gap: 15px;\n    width: 100%;\n    margin-top: 25px;\n}\n\n.light-btn {\n    flex: 1;\n    padding: 15px;\n    margin: 5px;\n    border-radius: 8px;\n    border: 1px solid #888;\n    background: transparent;\n    color: inherit;\n    font-size: 15px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: 0.2s;\n}\n\n.on-btn.active {\n    background: #16a34a;\n    color: white;\n    border-color: #16a34a;\n}\n\n.off-btn.active {\n    background: #dc2626;\n    color: white;\n    border-color: #dc2626;\n}\n\n.light-btn:disabled {\n    opacity: 0.35;\n    cursor: not-allowed;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3810,
+        "y": 1520,
+        "wires": [
+            [
+                "91d91a177e1a199e"
+            ]
+        ]
+    },
+    {
+        "id": "aadabc0caa08416e",
+        "type": "ui-template",
+        "z": "046623fe0689b0b5",
+        "group": "d1ef714d847d255b",
+        "page": "",
+        "ui": "",
+        "name": "Gas button",
+        "order": 15,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n    <div class=\"light-controls\">\n\n        <button\n            class=\"light-btn on-btn\"\n            :class=\"{ active: selected === 'ON' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('ON')\">\n\n            Gas ON\n        </button>\n\n        <button\n            class=\"light-btn off-btn\"\n            :class=\"{ active: selected === 'OFF' }\"\n            :disabled=\"!manualAllowed\"\n            @click=\"selectLight('OFF')\">\n\n            Gas OFF\n        </button>\n\n    </div>\n</template>\n\n<script>\nexport default {\n    data() {\n        return {\n            selected: 'OFF',\n            manualAllowed: true\n        }\n    },\n\n   watch: {\n    msg(newMsg) {\n        if (!newMsg) return;\n\n        // Receive Manual Mode permission\n        if (typeof newMsg.payload === 'boolean') {\n            this.manualAllowed = newMsg.payload;\n        }\n\n        // Receive actual LED state from ESP32\n        else if (\n            newMsg.payload === 'ON' ||\n            newMsg.payload === 'OFF'\n        ) {\n            this.selected = newMsg.payload;\n        }\n    }\n},\n\n    methods: {\n        selectLight(value) {\n\n            if (!this.manualAllowed) return;\n\n            this.selected = value;\n\n            this.send({\n                payload: value\n            });\n        }\n    }\n}\n</script>\n\n<style>\n.light-controls {\n    display: flex;\n    justify-content: center;\n    gap: 15px;\n    width: 100%;\n    margin-top: 25px;\n}\n\n.light-btn {\n    flex: 1;\n    padding: 15px;\n    margin: 5px;\n    border-radius: 8px;\n    border: 1px solid #888;\n    background: transparent;\n    color: inherit;\n    font-size: 15px;\n    font-weight: 600;\n    cursor: pointer;\n    transition: 0.2s;\n}\n\n.on-btn.active {\n    background: #16a34a;\n    color: white;\n    border-color: #16a34a;\n}\n\n.off-btn.active {\n    background: #dc2626;\n    color: white;\n    border-color: #dc2626;\n}\n\n.light-btn:disabled {\n    opacity: 0.35;\n    cursor: not-allowed;\n}\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 3670,
+        "y": 1700,
+        "wires": [
+            [
+                "4e10095d52f71e99"
+            ]
+        ]
+    },
+    {
+        "id": "f839d12c4f049b3b",
+        "type": "function",
+        "z": "046623fe0689b0b5",
+        "name": "Function: Enable / Disable",
+        "func": "// Check selected mode\nconst manualMode = msg.payload === \"MANUAL\";\n\n// Send boolean to Light Control Template\nmsg.payload = manualMode;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 3130,
+        "y": 1160,
+        "wires": [
+            [
+                "229978682619a8c1",
+                "78d37f7281481275",
+                "5d71fc4e5aed4ebf",
+                "3959d8978cd83328",
+                "aadabc0caa08416e"
+            ]
+        ]
+    },
+    {
+        "id": "0a097ce4692d72d6",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Light Status",
+        "topic": "university/iot-team-07/esp32-room-1/light/state",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 3450,
+        "y": 760,
+        "wires": [
+            [
+                "229978682619a8c1"
+            ]
+        ]
+    },
+    {
+        "id": "0d0b9494a35d046d",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Motion Status",
+        "topic": "university/iot-team-07/esp32-room-1/motion/state",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 3510,
+        "y": 1200,
+        "wires": [
+            [
+                "5d71fc4e5aed4ebf"
+            ]
+        ]
+    },
+    {
+        "id": "111aaa28cf2007d8",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Temperature Status",
+        "topic": "university/iot-team-07/esp32-room-1/temperature/state",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 3690,
+        "y": 1400,
+        "wires": [
+            [
+                "3959d8978cd83328"
+            ]
+        ]
+    },
+    {
+        "id": "6f9baed439dc5163",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Humidity Status",
+        "topic": "university/iot-team-07/esp32-room-1/humidity/state",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 3500,
+        "y": 1000,
+        "wires": [
+            [
+                "78d37f7281481275"
+            ]
+        ]
+    },
+    {
+        "id": "a260a958ebdc90b5",
+        "type": "mqtt in",
+        "z": "046623fe0689b0b5",
+        "name": "Gas Status",
+        "topic": "university/iot-team-07/esp32-room-1/gas/state",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "6e658cd18da16898",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 3640,
+        "y": 1580,
+        "wires": [
+            [
+                "aadabc0caa08416e"
+            ]
+        ]
+    },
+    {
+        "id": "6e658cd18da16898",
+        "type": "mqtt-broker",
+        "name": "EMQX Public MQTT Broker",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "nodered-iot-team-07",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "5f13e8d5e1277baa",
+        "type": "MySQLdatabase",
+        "name": "light_readings",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "iot_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "53986931a38f965b",
+        "type": "MySQLdatabase",
+        "name": "gas_readings",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "iot_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "10f5ca187f606462",
+        "type": "MySQLdatabase",
+        "name": "motion_readings",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "iot_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "d0199259e90daa4f",
+        "type": "MySQLdatabase",
+        "name": "humidity_readings",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "iot_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "99fc5c489acc259c",
+        "type": "MySQLdatabase",
+        "name": "temperature_readings",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "iot_db",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "d1ef714d847d255b",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "e8b40e3c1c047879",
+        "width": "4",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "e8b40e3c1c047879",
+        "type": "ui-page",
+        "name": "Admin_Dashborad",
+        "ui": "d3bf531b5e8e88aa",
+        "path": "/admin_dashborad",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "bb3cac1c8537eb85",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "d3bf531b5e8e88aa",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "bb3cac1c8537eb85",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "33414ffdb2c328f6",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-mysql": "3.0.3",
+            "@flowfuse/node-red-dashboard": "1.39.0"
+        }
+    }
+]

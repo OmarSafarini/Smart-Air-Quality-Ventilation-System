@@ -1,0 +1,2 @@
+Wokwi Sensor ESP32 project link: https://wokwi.com/projects/482587167681206273
+Wokwi Actuator ESP32 project link: https://wokwi.com/projects/484217736085174273

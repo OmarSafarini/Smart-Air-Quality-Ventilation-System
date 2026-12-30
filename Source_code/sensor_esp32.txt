@@ -1,0 +1,198 @@
+
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <DHT.h>
+
+// -------------------- Sensors --------------------
+DHT senorDHT(15, DHT22);
+
+const int pirPin = 13;
+const int gasPin = 34;
+const int ldrPin = 35;
+
+// -------------------- WiFi --------------------
+const char* WIFI_SSID = "Wokwi-GUEST";
+const char* WIFI_PASSWORD = "";
+
+// -------------------- MQTT --------------------
+const char* MQTT_SERVER = "broker.emqx.io";
+const int MQTT_PORT = 1883;
+
+// Unique device ID
+const char* DEVICE_ID = "esp32-room-1";
+// Base topic
+const char* BASE_TOPIC =
+    "university/iot-team-07/esp32-room-1";
+
+
+// Individual sensor topics
+const char* TEMPERATURE_TOPIC =
+    "university/iot-team-07/esp32-room-1/temperature";
+const char* HUMIDITY_TOPIC =
+    "university/iot-team-07/esp32-room-1/humidity";
+const char* MOTION_TOPIC =
+    "university/iot-team-07/esp32-room-1/motion";
+const char* GAS_TOPIC =
+    "university/iot-team-07/esp32-room-1/gas_level";
+const char* LIGHT_TOPIC =
+    "university/iot-team-07/esp32-room-1/light_level";
+
+// -------------------- MQTT Client --------------------
+WiFiClient espClient;
+PubSubClient mqttClient(espClient);
+
+// -------------------- WiFi Connection --------------------
+void connectWiFi() {
+
+    Serial.print("Connecting to WiFi");
+
+    WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+
+    while (WiFi.status() != WL_CONNECTED) {
+        delay(500);
+        Serial.print(".");
+    }
+
+    Serial.println("\nWiFi Connected!");
+
+    Serial.print("IP Address: ");
+    Serial.println(WiFi.localIP());
+}
+
+// -------------------- MQTT Connection --------------------
+void connectMQTT() {
+
+    while (!mqttClient.connected()) {
+
+        Serial.print("Connecting to MQTT...");
+
+        String clientId = "ESP32-";
+        clientId += String((uint32_t)ESP.getEfuseMac(), HEX);
+
+        if (mqttClient.connect(clientId.c_str())) {
+
+            Serial.println("Connected!");
+
+        } else {
+
+            Serial.print("Failed, state = ");
+            Serial.println(mqttClient.state());
+
+            delay(3000);
+        }
+    }
+}
+
+// -------------------- Publish Sensor Data --------------------
+void publishSensorData(
+    const char* topic,
+    const String& value
+) {
+
+    bool published = mqttClient.publish(
+        topic,
+        value.c_str()
+    );
+
+    Serial.print("Topic: ");
+    Serial.println(topic);
+
+    Serial.print("Value: ");
+    Serial.println(value);
+
+    if (published) {
+
+        Serial.println("Publish successful!");
+
+    } else {
+
+        Serial.println("Publish failed!");
+
+        Serial.print("MQTT State: ");
+        Serial.println(mqttClient.state());
+    }
+
+    Serial.println("-------------------------");
+}
+
+// -------------------- Setup --------------------
+void setup() {
+
+    Serial.begin(115200);
+
+    senorDHT.begin();
+
+    pinMode(pirPin, INPUT);
+    pinMode(gasPin, INPUT);
+    pinMode(ldrPin, INPUT);
+
+    connectWiFi();
+
+    mqttClient.setServer(MQTT_SERVER, MQTT_PORT);
+    mqttClient.setKeepAlive(60);
+}
+
+// -------------------- Main Loop --------------------
+void loop() {
+
+    // Check WiFi connection
+    if (WiFi.status() != WL_CONNECTED) {
+        connectWiFi();
+    }
+
+    // Check MQTT connection
+    if (!mqttClient.connected()) {
+        connectMQTT();
+    }
+
+    mqttClient.loop();
+
+    // -------------------- Read Sensors --------------------
+
+    float temperature = senorDHT.readTemperature();
+    float humidity = senorDHT.readHumidity();
+
+    int motion = digitalRead(pirPin);
+    int gasValue = analogRead(gasPin);
+    int lightValue = analogRead(ldrPin);
+
+    // -------------------- Publish Sensor Data --------------------
+
+    // Temperature
+    if (!isnan(temperature)) {
+
+        publishSensorData(
+            TEMPERATURE_TOPIC,
+            String(temperature, 2)
+        );
+    }
+
+    // Humidity
+    if (!isnan(humidity)) {
+
+        publishSensorData(
+            HUMIDITY_TOPIC,
+            String(humidity, 2)
+        );
+    }
+
+    // Motion
+    publishSensorData(
+        MOTION_TOPIC,
+        String(motion)
+    );
+
+    // Gas
+    publishSensorData(
+        GAS_TOPIC,
+        String(gasValue)
+    );
+
+    // Light
+    publishSensorData(
+        LIGHT_TOPIC,
+        String(lightValue)
+    );
+
+    delay(2000);
+}
